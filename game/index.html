@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Conservatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-shell">
+  <header id="hud">
+    <div id="title-block">
+      <h1>🌙 The Night Conservatory</h1>
+      <p><span id="scene-name">The Night Conservatory</span> · <span id="scene-step">Scene 1 of 5</span></p>
+    </div>
+    <div id="remain-block" aria-live="polite">
+      <span id="remain-count">7</span>
+      <span id="remain-label">differences remain</span>
+      <span id="found-pips" aria-label="0 found"></span>
+    </div>
+    <div id="stats-block">
+      <div class="stat"><span class="stat-label">⏱ Time</span><span id="timer-text">3:00</span></div>
+      <div class="stat"><span class="stat-label">⭐ Score</span><span id="score-text">0</span></div>
+      <div class="stat"><span id="combo-text">combo —</span></div>
+      <div class="stat"><span id="hint-text">💡 3 hints</span></div>
+    </div>
+    <label id="difficulty-wrap">Mode
+      <select id="difficulty-select" aria-label="Difficulty">
+        <option value="casual">Casual</option>
+        <option value="detective" selected>Detective</option>
+        <option value="master">Master</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="timer-bar" role="progressbar" aria-label="Time remaining"><div id="timer-fill"></div></div>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="1232" height="1120" aria-label="Original picture. Click a difference."></canvas>
+      <figcaption class="panel-chip">◀ Original</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="1232" height="1120" aria-label="Changed picture. Click a difference."></canvas>
+      <figcaption class="panel-chip panel-chip-right">Find the changes ▶</figcaption>
+    </figure>
+  </section>
+
+  <footer id="controls">
+    <p id="message-text" aria-live="polite">Find every difference before the lanterns dim.</p>
+    <nav id="buttons">
+      <button id="hint-button" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="magnifier-button" type="button">🔍 Loupe <kbd>M</kbd></button>
+      <button id="map-button" type="button">🗺 Map</button>
+      <button id="howto-button" type="button">? How to play</button>
+      <button id="pause-button" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="restart-button" type="button">↻ Restart</button>
+      <button id="sound-button" type="button">🔊 Sound</button>
+      <button id="ambient-button" type="button">🎵 Ambience</button>
+    </nav>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card" role="dialog" aria-modal="true">
+      <section id="overlay-howto" hidden>
+        <h2>How to play</h2>
+        <ul>
+          <li>🔎 The two pictures look alike — but <strong>some details changed</strong>. Click a difference on <strong>either</strong> picture to mark it on both.</li>
+          <li>⏱ A wrong click costs <strong>5 seconds</strong> and breaks your combo. Finds in a row build a 🔥 combo worth bonus points.</li>
+          <li>💡 <strong>Hints</strong> (key <kbd>H</kbd>) shrink a spotlight onto a hiding difference, but cost 150 points.</li>
+          <li>🔍 <strong>Hold and drag</strong> on a picture — or press <kbd>M</kbd> — for the brass loupe, mirrored on both panels.</li>
+          <li>⌨️ Keyboard: <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move the crosshair, <kbd>Enter</kbd> marks, <kbd>P</kbd> pauses.</li>
+          <li>⭐ Finish fast with few mistakes and no hints for three stars, then unlock the next scene on the map.</li>
+        </ul>
+        <button class="primary-button" id="howto-close" type="button">Start hunting</button>
+      </section>
+
+      <section id="overlay-pause" hidden>
+        <h2>⏸ Paused</h2>
+        <p>The lanterns wait for you. No peeking at the differences…</p>
+        <button class="primary-button" id="pause-resume" type="button">Resume</button>
+        <button class="ghost-button" id="pause-restart" type="button">Restart scene</button>
+      </section>
+
+      <section id="overlay-end" hidden>
+        <h2 id="victory-title">Scene Complete!</h2>
+        <p id="victory-stars">★★★</p>
+        <p id="victory-detail"></p>
+        <div id="campaign-map" aria-label="Campaign map"></div>
+        <div id="end-buttons">
+          <button class="primary-button" id="next-scene-button" type="button">Next Scene →</button>
+          <button class="ghost-button" id="replay-button" type="button">↻ Replay</button>
+          <button class="ghost-button" id="end-close" type="button">Look at the pictures</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/boot.js"></script>
+</body>
+</html>
